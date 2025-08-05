@@ -1,0 +1,42 @@
+# Production configuration without ELK Stack
+spring:
+  profiles:
+    active: prod-noelk
+
+# Logging Configuration without ELK
+logging:
+  level:
+    root: WARN
+    com.nexts.global.nexts_field_management_system.iam_authentication_service: INFO
+    org.springframework.security: WARN
+    org.springframework.web: WARN
+    org.hibernate.SQL: WARN
+    org.hibernate.type.descriptor.sql.BasicBinder: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Management endpoints for monitoring (without Prometheus)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,loggers
+  endpoint:
+    health:
+      show-details: when-authorized
+    metrics:
+      enabled: false
+  metrics:
+    tags:
+      application: iam-authentication-service
+      environment: prod-noelk
+
+# Disable Logstash connection
+logging.logstash:
+  enabled: false
+
+# Application info
+app:
+  version: 1.0.0
+  name: IAM Authentication Service (Prod - No ELK)

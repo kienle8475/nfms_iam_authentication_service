@@ -1,0 +1,257 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "IAM Authentication Service Dashboard",
+    "tags": ["iam", "authentication", "spring-boot"],
+    "style": "dark",
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Request Rate",
+        "type": "graph",
+        "datasource": "Elasticsearch",
+        "targets": [
+          {
+            "query": "{\"query\":{\"bool\":{\"must\":[{\"match\":{\"service\":\"iam-authentication-service\"}},{\"range\":{\"@timestamp\":{\"gte\":\"$__timeFrom\",\"lte\":\"$__timeTo\"}}}]}},\"aggs\":{\"requests_per_minute\":{\"date_histogram\":{\"field\":\"@timestamp\",\"interval\":\"1m\"}}}}",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "vis": false
+              },
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                }
+              ]
+            },
+            "unit": "reqps"
+          }
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": 2,
+        "title": "Error Rate",
+        "type": "graph",
+        "datasource": "Elasticsearch",
+        "targets": [
+          {
+            "query": "{\"query\":{\"bool\":{\"must\":[{\"match\":{\"service\":\"iam-authentication-service\"}},{\"match\":{\"level\":\"ERROR\"}},{\"range\":{\"@timestamp\":{\"gte\":\"$__timeFrom\",\"lte\":\"$__timeTo\"}}}]}},\"aggs\":{\"errors_per_minute\":{\"date_histogram\":{\"field\":\"@timestamp\",\"interval\":\"1m\"}}}}",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "vis": false
+              },
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "red",
+                  "value": null
+                }
+              ]
+            },
+            "unit": "reqps"
+          }
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "id": 3,
+        "title": "Response Time",
+        "type": "graph",
+        "datasource": "Elasticsearch",
+        "targets": [
+          {
+            "query": "{\"query\":{\"bool\":{\"must\":[{\"match\":{\"service\":\"iam-authentication-service\"}},{\"exists\":{\"field\":\"responseTime\"}},{\"range\":{\"@timestamp\":{\"gte\":\"$__timeFrom\",\"lte\":\"$__timeTo\"}}}]}},\"aggs\":{\"avg_response_time\":{\"date_histogram\":{\"field\":\"@timestamp\",\"interval\":\"1m\"},\"aggs\":{\"avg_time\":{\"avg\":{\"field\":\"responseTime\"}}}}}}",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "vis": false
+              },
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                }
+              ]
+            },
+            "unit": "ms"
+          }
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 8
+        }
+      },
+      {
+        "id": 4,
+        "title": "Authentication Events",
+        "type": "table",
+        "datasource": "Elasticsearch",
+        "targets": [
+          {
+            "query": "{\"query\":{\"bool\":{\"must\":[{\"match\":{\"service\":\"iam-authentication-service\"}},{\"match\":{\"message\":\"Authentication event\"}},{\"range\":{\"@timestamp\":{\"gte\":\"now-1h\",\"lte\":\"now\"}}}]}},\"sort\":[{\"@timestamp\":{\"order\":\"desc\"}}],\"size\":10}",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "custom": {
+              "align": "auto",
+              "displayMode": "auto"
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                }
+              ]
+            }
+          }
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 8
+        }
+      }
+    ],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "timepicker": {},
+    "templating": {
+      "list": []
+    },
+    "annotations": {
+      "list": []
+    },
+    "refresh": "5s",
+    "schemaVersion": 27,
+    "version": 1,
+    "links": []
+  }
+} 
